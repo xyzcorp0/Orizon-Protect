@@ -16,35 +16,31 @@ export default {
     const isOwner = message.guild.ownerId === message.author.id;
     const isTicketOwner = ticket && ticket.ownerId === message.author.id;
 
-    // Si c'est un ticket, seul le créateur, staff ou admin peut fermer
-    if (ticket) {
-      if (!isTicketOwner && !isStaff && !isAdmin && !isBuyer && !isOwner) {
-        return message.channel.send({ embeds: [
-          new EmbedBuilder().setColor(0xFF0000).setDescription('❌ Seul le créateur du ticket ou le staff peut fermer ce ticket.')
-        ]});
-      }
-    } else {
-      // Si ce n'est pas un ticket, seul staff/admin/buyer/owner peut fermer
-      if (!isStaff && !isAdmin && !isBuyer && !isOwner) {
-        return message.channel.send({ embeds: [
-          new EmbedBuilder().setColor(0xFF0000).setDescription('❌ Seul le staff peut fermer ce salon.')
-        ]});
-      }
+    // +close fonctionne uniquement dans un ticket (jamais sur un salon normal)
+    if (!ticket) {
+      return message.channel.send({ embeds: [
+        new EmbedBuilder().setColor(0xFF0000).setDescription('❌ Cette commande ne peut être utilisée que dans un ticket.')
+      ]});
     }
 
-    // Si c'est un ticket, on le marque comme fermé
-    if (ticket) {
-      updateTicket(message.guild.id, message.channel.id, { closed: true });
+    // Dans un ticket, seul le créateur, le staff ou un admin peut fermer
+    if (!isTicketOwner && !isStaff && !isAdmin && !isBuyer && !isOwner) {
+      return message.channel.send({ embeds: [
+        new EmbedBuilder().setColor(0xFF0000).setDescription('❌ Seul le créateur du ticket ou le staff peut fermer ce ticket.')
+      ]});
     }
+
+    // On marque le ticket comme fermé
+    updateTicket(message.guild.id, message.channel.id, { closed: true });
 
     await message.channel.send({ embeds: [
       new EmbedBuilder().setColor(0x2B5CFF)
-        .setDescription(ticket ? '🔒 Ticket fermé. Suppression dans 5 secondes...' : '🔒 Salon fermé. Suppression dans 5 secondes...')
+        .setDescription('🔒 Ticket fermé. Suppression dans 5 secondes...')
         .setFooter({ text: `Par ${message.author.tag}` }).setTimestamp()
     ]});
 
     // 📋 Transcript MP (seulement pour les tickets)
-    if (ticket && cfg.ticket?.transcriptDM && ticket.ownerId) {
+    if (cfg.ticket?.transcriptDM && ticket.ownerId) {
       try {
         const messages = await message.channel.messages.fetch({ limit: 100 });
         const sorted = [...messages.values()].reverse();
