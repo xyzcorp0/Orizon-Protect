@@ -11,6 +11,7 @@ const tickets = require('./src/modules/tickets');
 const logs = require('./src/modules/logs');
 const accueil = require('./src/modules/accueil');
 const fivem = require('./src/modules/fivem');
+const { keepAlive } = require('./keep_alive.js');
 
 const commandes = new Map(['config', 'antiraid', 'moderation', 'utiles'].flatMap((f) => require(`./src/commandes/${f}`)).map((c) => [c.data.name, c]));
 
@@ -99,6 +100,7 @@ if (!process.env.TOKEN) {
   console.error("Il manque le token. Ouvre le fichier .env et colle ton token après TOKEN= (regarde LISEZMOI.md).");
   process.exit(2);
 }
+keepAlive();
 client.login(process.env.TOKEN).catch((e) => {
   // Code 2 : à corriger à la main. Code 1 : souci passager, demarrer.bat relance tout seul.
   const intents = /disallowed intents/i.test(e.message);
