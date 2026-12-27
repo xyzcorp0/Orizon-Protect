@@ -1,0 +1,101 @@
+{
+  "1342588406382858372": {
+    "couleur": "#e01226",
+    "proprios": [
+      "1541418552043638814"
+    ],
+    "salons": {
+      "logs": "1586421266456379452",
+      "mod": "1586421267974848534",
+      "raid": "1586421269291598114",
+      "tickets": "1586421272248721419",
+      "bienvenue": null,
+      "depart": null
+    },
+    "roles": {
+      "staff": "1586396743212343326",
+      "auto": "1586416922831093984"
+    },
+    "bienvenue": "Bienvenue {membre} sur **{serveur}** ! Tu es notre membre n°{nombre}.",
+    "depart": "**{pseudo}** nous a quittés. On est maintenant {nombre}.",
+    "verification": {
+      "role": null
+    },
+    "raid": {
+      "whitelist": [
+        "318312854816161792",
+        "375805687529209857",
+        "416358583220043796",
+        "1331343287407345755"
+      ],
+      "modules": {
+        "arrivees": true,
+        "nuke": true,
+        "bots": true,
+        "spam": true,
+        "liens": true,
+        "mentions": true
+      },
+      "arrivees": {
+        "nombre": 8,
+        "secondes": 10,
+        "action": "kick",
+        "duree": 10
+      },
+      "ageCompte": 0,
+      "nuke": {
+        "limite": 3,
+        "secondes": 20,
+        "sanction": "derank"
+      },
+      "spam": {
+        "messages": 6,
+        "secondes": 5,
+        "mute": 10
+      },
+      "mentionsMax": 5,
+      "fin": 0
+    },
+    "verrou": null,
+    "avertissements": {},
+    "paliers": {
+      "mute": 3,
+      "kick": 5
+    },
+    "tickets": {
+      "numero": 6,
+      "max": 1,
+      "categorie": "1586421273662332969",
+      "message": "ticket",
+      "types": [
+        {
+          "id": "support",
+          "nom": "Support",
+          "emoji": "🛠️",
+          "description": "Une question ou besoin d'aide",
+          "role": null
+        },
+        {
+          "id": "report",
+          "nom": "Signalement",
+          "emoji": "🚨",
+          "description": "Signaler un joueur ou un membre",
+          "role": null
+        },
+        {
+          "id": "boutique",
+          "nom": "Boutique",
+          "emoji": "🛒",
+          "description": "Achat ou problème de paiement",
+          "role": null
+        }
+      ],
+      "ouverts": {}
+    },
+    "fivem": {
+      "adresse": null,
+      "salon": null,
+      "message": null
+    }
+  }
+}

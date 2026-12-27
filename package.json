@@ -1,0 +1,16 @@
+{
+  "name": "redlite-bot",
+  "version": "1.0.0",
+  "description": "Bot Discord RedLite : anti-raid, tickets, moderation, logs, accueil, statut FiveM",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0"
+  }
+}
